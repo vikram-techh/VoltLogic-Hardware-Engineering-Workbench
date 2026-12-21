@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --vl-bg: #06090f;
+  --vl-surface: rgba(17, 24, 39, 0.75);
+  --vl-surface-strong: rgba(13, 19, 31, 0.88);
+  --vl-border: rgba(148, 163, 184, 0.18);
+  --vl-border-hover: rgba(6, 182, 212, 0.45);
+  --vl-cyan: #06b6d4;
+  --vl-emerald: #10b981;
+  --vl-amber: #f59e0b;
+}
+
+html,
+body {
+  background-color: var(--vl-bg);
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Glassmorphism & metallic workbench panel */
+.vl-panel {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vl-panel-interactive:hover,
+.vl-panel-interactive:focus-within {
+  border-color: rgba(6, 182, 212, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(6, 182, 212, 0.14),
+    0 0 0 1px rgba(6, 182, 212, 0.12),
+    0 16px 36px -14px rgba(6, 182, 212, 0.18);
+}
+
+/* CRT scanline overlay for the oscilloscope */
+.crt-scanlines {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+.crt-vignette {
+  box-shadow:
+    inset 0 0 42px rgba(0, 0, 0, 0.78),
+    inset 0 0 8px rgba(6, 182, 212, 0.18);
+}
+
+/* Tactile hardware range slider */
+input[type="range"].vl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    rgba(6, 182, 212, 0.65) 0%,
+    rgba(6, 182, 212, 0.65) var(--slider-pct, 50%),
+    rgba(30, 41, 59, 0.95) var(--slider-pct, 50%),
+    rgba(30, 41, 59, 0.95) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].vl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e2e8f0, #64748b 62%, #1e293b 100%);
+  border: 1.5px solid #06b6d4;
+  box-shadow:
+    0 0 10px rgba(6, 182, 212, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+input[type="range"].vl-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 14px rgba(6, 182, 212, 0.8),
+    0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+input[type="range"].vl-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e2e8f0, #64748b 62%, #1e293b 100%);
+  border: 1.5px solid #06b6d4;
+  box-shadow:
+    0 0 10px rgba(6, 182, 212, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+input[type="range"].vl-slider:focus-visible {
+  box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.45);
+}
+
+/* Smooth animated resistor band color transitions */
+.resistor-band-transition {
+  transition: fill 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+/* K-Map animated loop glow */
+@keyframes kmap-loop-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px var(--loop-color));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px var(--loop-color));
+  }
+}
+
+.kmap-loop-active {
+  animation: kmap-loop-pulse 1.8s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 13, 22, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kmap-loop-active {
+    animation: none;
+  }
+  .resistor-band-transition {
+    transition: none;
+  }
+}
+
+/* Subtle modal entrance */
+@keyframes vl-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.vl-modal-enter {
+  animation: vl-fade-in 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
