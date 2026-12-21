@@ -518,7 +518,13 @@ export default function App() {
             {/* Quiet Footer */}
             <footer className="mt-10 border-t border-slate-800/70 pt-4 text-xs text-slate-500 flex flex-wrap items-center justify-between gap-2">
               <span>VoltLogic — Hardware Engineering Workbench</span>
-              <span className="font-mono">Ctrl+K Palette · URL State Sync · Zero Tracking</span>
+              <div className="flex flex-wrap items-center gap-3 font-mono">
+                <span>Ctrl+K Palette · URL State Sync</span>
+                <span aria-hidden="true">·</span>
+                <a href="/sitemap.xml" target="_blank" rel="noreferrer" className="transition-colors hover:text-slate-300">
+                  sitemap.xml
+                </a>
+              </div>
             </footer>
           </div>
         </main>
